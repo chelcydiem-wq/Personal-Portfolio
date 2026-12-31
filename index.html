@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chelcy Diem | Personal Portfolio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:#f3f3f3;color:#111;line-height:1.55}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+header{background:#15283f;color:#fff;padding:28px 0}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+h1{font-size:2rem}
+.badge{background:#163b3c;color:#10c15c;padding:4px 10px;border-radius:20px;font-weight:600;font-size:.9rem}
+header h2{font-size:1.5rem;margin:14px 0}
+header p{color:#c9d3e0;font-size:1.1rem}
+.tags,nav .wrap{display:flex;flex-wrap:wrap;gap:10px}
+.tags{margin-top:16px}
+.tags span{background:#12365c;color:#3ea0ff;padding:4px 10px;border-radius:20px;font-weight:600;font-size:.9rem}
+nav{padding:16px 0;border-bottom:1px solid #ddd;position:sticky;top:0;background:#f3f3f3}
+nav a{background:#e6e6e6;color:#111;padding:5px 10px;border-radius:20px;text-decoration:none;font-weight:600;font-size:.9rem}
+nav a:hover{background:#d6e9fb;color:#0672d6}
+section{padding-top:36px;scroll-margin-top:90px}
+section h3{font-size:1.5rem;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:#fff;border-radius:16px;padding:20px}
+.card h4{font-size:1.1rem;margin-bottom:6px}
+.card p,.card li{color:#444}
+.card ul{padding-left:18px}
+.btn{display:inline-block;margin-top:14px;background:#15283f;color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+.time{border-left:3px solid #3ea0ff;padding-left:18px}
+.time div{margin-bottom:20px}
+.time small{color:#555}
+footer{margin-top:40px;background:#15283f;color:#fff;padding:24px 0}
+footer a{color:#3ea0ff}
+.cert{cursor:pointer;border:0;text-align:left;font:inherit;font-weight:600}
+dialog{margin:auto;border:0;border-radius:12px;padding:12px;width:min(92vw,900px)}
+dialog::backdrop{background:#000b}
+#img{height:70vh;background:center/contain no-repeat;user-select:none;-webkit-touch-callout:none}
+@media print{dialog{display:none}}
+nav a.on{background:#d6e9fb;color:#0672d6}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>CHELCY DIEM</h1><span class="badge">Personal Portfolio</span></div>
+  <h2>Project Management</h2>
+  <p>Turning complex operations into structured solutions through data, process improvement, and project execution.</p>
+  <div class="tags"><span>BOM Management</span><span>Project Execution</span><span>Process Improvement</span></div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#tools">01 · Tools</a><a href="#projects">02 · Projects</a><a href="#skills">03 · Skills &amp; Certifications</a><a href="#experience">04 · Experience</a><a href="#about">05 · About Me</a>
+</div></nav>
+
+<main class="wrap">
+<section id="tools">
+  <h3>Tools</h3>
+  <div class="grid" id="t"></div>
+</section>
+
+<section id="projects">
+  <h3>Selected Work</h3>
+  <div class="grid" id="p"></div>
+</section>
+
+<section id="skills">
+  <h3>Skills &amp; Certifications</h3>
+  <div class="grid" id="s"></div>
+  <div class="grid" id="c" style="margin-top:12px"></div>
+</section>
+
+<section id="experience">
+  <h3>Experience</h3>
+  <div class="time" id="e"></div>
+</section>
+
+<section id="about">
+  <h3>About Me</h3>
+  <div class="card" id="a"></div>
+</section>
+
+</main>
+
+<footer><div class="wrap" id="f"></div></footer>
+<dialog id="d" oncontextmenu="return false"><div id="img" role="img"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+<script src="data.js"></script>
+<script>
+const D=window.DATA||{},$=id=>document.getElementById(id),soon='<div class="card"><p>Coming soon</p></div>';
+const fill=(id,list,f)=>$(id).innerHTML=(list||[]).map(f).join('')||soon;
+const ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+fill('t',D.tools,t=>`<div class="card"><h4>${t.name}</h4><p>${t.text}</p>${t.url?`<a class="btn" href="${t.url}" target="_blank" rel="noopener">Open tool</a>`:'<p><em>Coming soon</em></p>'}</div>`);
+fill('p',D.projects,p=>`<div class="card"><h4>${p.name}</h4>${ul(['Problem: '+p.problem,'My role: '+p.role,'Actions: '+p.actions,'Result: '+p.result,'Tools: '+p.tools])}</div>`);
+fill('s',D.skills,s=>`<div class="card"><h4>${s.group}</h4>${ul(s.items)}</div>`);
+$('c').innerHTML=(D.certificates||[]).map((c,i)=>`<button class="card cert" data-i="${i}">${c.name}<br><small>View certificate</small></button>`).join('');
+$('c').onclick=e=>{const b=e.target.closest('.cert');if(!b)return;const c=D.certificates[b.dataset.i];$('img').style.backgroundImage=`url("${c.image}")`;$('img').ariaLabel=c.name;$('d').showModal()};
+fill('e',D.experience,x=>`<div><h4>${x.title}</h4><small>${x.time}</small><p>${x.result}</p></div>`);
+$('a').innerHTML='<p>'+(D.about||'Coming soon')+'</p>';
+$('f').innerHTML=D.email?`Contact: <a href="mailto:${D.email}">${D.email}</a>`+(D.linkedin?` · <a href="${D.linkedin}">LinkedIn</a>`:''):'';
+function tab(){
+  const all=[...document.querySelectorAll('main section')];
+  const cur=all.find(s=>'#'+s.id===location.hash)||all[0];
+  all.forEach(s=>s.hidden=s!==cur);
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+cur.id));
+  requestAnimationFrame(()=>scrollTo(0,0));
+}
+addEventListener('hashchange',tab);tab();
+</script>
+</body>
+</html>
